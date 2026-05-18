@@ -47,8 +47,6 @@ Password_Generator/
 ├── clipboard.py     # Copy-to-clipboard functionality
 ├── utils.py         # Utility/helper functions
 ├── README.md        # Project documentation
-├── CONTRIBUTING.md  # Contribution guidelines
-└── LICENSE          # MIT License
 ```
 
 ---
