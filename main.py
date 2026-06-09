@@ -20,11 +20,18 @@ def display_menu():
 
 
 def get_password_length():
-    """
-    Get password length from user.
-    """
-    length = int(input("Enter password length: "))
-    return length
+    while True:
+        try:
+            length = int(input("Enter password length: "))
+
+            if length <= 0:
+                print("Please enter a positive number greater than 0.")
+                continue
+
+            return length
+
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
 
 
 def get_password_options():
