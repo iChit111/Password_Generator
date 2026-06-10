@@ -35,12 +35,10 @@ def get_password_length():
 
 
 def get_password_options():
-    """
-    Get password customization options from the user.
-    """
-    include_numbers = input("Include numbers? (y/n): ")
-    # No option for special characters exists
-    return include_numbers
+    """Get password customization options from the user."""
+    include_numbers = input("Include numbers? (y/n): ").strip().lower()
+    include_symbols = input("Include special characters (!@#$%^&*)? (y/n): ").strip().lower()
+    return include_numbers, include_symbols
 
 
 def main():
@@ -51,14 +49,14 @@ def main():
 
         if choice == "1":
             length = get_password_length()
-            include_nums = get_password_options()
-            password = generate_password(length, include_nums)
+            include_nums, include_syms = get_password_options()
+            password = generate_password(length, include_nums, include_syms)
             print("Your password: " + password)
 
         elif choice == "2":
             length = get_password_length()
-            include_nums = get_password_options()
-            password = generate_password(length, include_nums)
+            include_nums, include_syms = get_password_options()
+            password = generate_password(length, include_nums, include_syms)
             print("Your password: " + password)
             copy_to_clipboard(password)
 
