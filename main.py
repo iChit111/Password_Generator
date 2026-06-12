@@ -11,7 +11,7 @@ def display_menu():
     """
     Display the main menu.
     """
-    print("password generator menu")
+    print("\npassword generator menu")
     print("1 generate password")
     print("2 generate and copy")
     print("3 check strength")
@@ -62,8 +62,13 @@ def main():
 
         elif choice == "3":
             password = input("Enter password to check: ")
-            result = check_strength(password)
-            print(result)
+            strength, feedback = check_strength(password)
+            print(f"Password strength: {strength}")
+            print("Feedback: ")
+            num = 1
+            for suggestion in feedback:
+                print(f"{num}. {suggestion}")
+                num += 1
 
         elif choice == "4":
             print("Bye")

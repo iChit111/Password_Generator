@@ -10,12 +10,32 @@ def check_strength(password):
     Check the strength of a password.
     
     """
-    # BUG: Only checks length, ignores character variety entirely
     if len(password) < 8:
-        return "short password"
-    else:
-        return "ok password"
+        return "short password", ["Password must be longer than 8 characters."]
+    
+    feedback = []
 
-    # TODO: Should return "Weak", "Medium", or "Strong"
-    # TODO: Should check for uppercase, lowercase, digits, special chars
-    # TODO: Should provide detailed feedback on how to improve
+    has_special = any(not char.isalnum() for char in password)
+    has_upper = any(char.isupper() for char in password)
+    has_lower = any(char.islower() for char in password)
+    has_digit = any(char.isdigit() for char in password)
+
+    if not has_digit:
+        feedback.append("Add a number.")
+    if not has_lower:
+        feedback.append("Add a lowercase character.")
+    if not has_upper:
+        feedback.append("Add an uppercase character.")
+    if not has_special:
+        feedback.append("Add a special character.")
+
+    score = sum([has_special, has_upper, has_lower, has_digit])
+    if score < 2:
+        strength = "Weak"
+    elif score < 4:
+        strength = "Medium"
+    else:
+        strength = "Strong"
+        feedback = ["Password is secure"]
+    
+    return strength, feedback
